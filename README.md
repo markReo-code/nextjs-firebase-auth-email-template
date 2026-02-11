@@ -3,8 +3,11 @@
 Next.js (App Router) と Firebase Authentication（メールアドレス / パスワード認証）で構成した、
 最小実装のログイン・ログアウトテンプレートです。
 
-実案件での導入を前提とした最小構成として設計しています。
-認証ロジックは `features/auth` 配下に集約し、UI と分離する構成を採用しています。
+※ 本テンプレートではサインアップ機能は含まず、
+既存ユーザーのログイン処理に特化した最小構成です。
+
+実案件での導入を前提とし、認証ロジックは `features/auth` 配下に集約。
+UI とロジックを分離した構成を採用しています。
 
 ## プロジェクト概要
 
@@ -20,7 +23,7 @@ Next.js (App Router) と Firebase Authentication（メールアドレス / パ�
 - Runtime: React 19
 - Styling: Tailwind CSS v4
 - UI Components: shadcn/ui
-- Authentication: Firebase 12 (Email/Password)
+- Authentication: Firebase SDK v12 (Email/Password)
 - Form: react-hook-form + zod
 
 ## 推奨環境
@@ -50,13 +53,20 @@ src/
 
 ## セットアップ手順
 
-### 1. 依存関係インストール
+### 1. リポジトリ取得
+
+```bash
+git clone https://github.com/your-username/nextjs-firebase-auth-email-template.git
+cd nextjs-firebase-auth-email-template
+```
+
+### 2. 依存関係インストール
 
 ```bash
 npm install
 ```
 
-### 2. 環境変数ファイル作成
+### 3. 環境変数ファイル作成
 
 プロジェクトルートに `.env.local` を作成し、以下を設定してください。
 
@@ -104,4 +114,4 @@ npm run dev
 
 ## ライセンス
 
-必要に応じて追記してください。
+このプロジェクトは MIT License のもとで公開されています
