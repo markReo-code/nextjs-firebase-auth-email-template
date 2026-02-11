@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Firebase Auth (Email/Password) Template
 
-## Getting Started
+Next.js (App Router) と Firebase Authentication（メールアドレス / パスワード認証）で構成した、
+最小実装のログイン・ログアウトテンプレートです。
 
-First, run the development server:
+実案件での導入を前提とした最小構成として設計しています。
+認証ロジックは `features/auth` 配下に集約し、UI と分離する構成を採用しています。
+
+## プロジェクト概要
+
+- ログインページで Email / Password 認証を実行
+- ログイン状態に応じてヘッダーの表示を切り替え（`ログイン` / `ログアウト`）
+- `react-hook-form` + `zod` でフォームバリデーション
+- Firebase Auth エラーコードに基づくメッセージ出し分け
+
+## 技術スタック
+
+- Framework: Next.js 16.1.6 (App Router)
+- Language: TypeScript 5
+- Runtime: React 19
+- Styling: Tailwind CSS v4
+- UI Components: shadcn/ui
+- Authentication: Firebase 12 (Email/Password)
+- Form: react-hook-form + zod
+
+## 推奨環境
+
+- Node.js 20 以上
+- npm（または pnpm / yarn）
+
+## ディレクトリ構成
+
+```text
+src/
+  app/
+    layout.tsx              # ルートレイアウト（Header含む）
+    page.tsx                # トップページ
+    login/page.tsx          # ログインページ
+  components/
+    header/
+      Header.tsx            # ヘッダー本体
+      UserMenu.tsx          # 認証状態でログイン/ログアウト表示切替
+    ui/                     # shadcn/ui コンポーネント
+  features/
+    auth/
+      lib/firebase.ts       # Firebase 初期化
+      hooks/useLoginForm.ts # ログイン処理・エラーハンドリング
+      schema/formSchema.ts  # zod バリデーション
+```
+
+## セットアップ手順
+
+### 1. 依存関係インストール
+
+```bash
+npm install
+```
+
+### 2. 環境変数ファイル作成
+
+プロジェクトルートに `.env.local` を作成し、以下を設定してください。
+
+```bash
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
+```
+
+> `NEXT_PUBLIC_` プレフィックスはクライアント側で Firebase SDK を使うために必要です。
+
+### 3. Firebase 側の準備
+
+1. Firebase Console でプロジェクトを作成
+2. 「Authentication」→「Sign-in method」で `メール / パスワード` を有効化
+3. 「プロジェクト設定」→「全般」→ Web アプリを追加
+4. 表示された Firebase 構成値を `.env.local` に設定
+
+## 起動方法
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで以下を開いて確認します。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `http://localhost:3000`（トップ）
+- `http://localhost:3000/login`（ログイン）
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 実装メモ
 
-## Learn More
+- ログイン処理は `src/features/auth/hooks/useLoginForm.ts` に集約
+- Firebase エラーは `error.code` で判定（`message` の文字列判定はしない）
+- ヘッダーの `UserMenu` で認証状態に応じた UI 切り替えを実施
 
-To learn more about Next.js, take a look at the following resources:
+## 今後の拡張案
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- サーバー側ガード（Middleware / 保護レイアウト）による認可強化
+- サインアップ / パスワードリセット / メール認証の追加
+- 認証エラーの監視基盤連携（Sentry など）
+- E2E テスト（Playwright）と CI 導入
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ライセンス
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+必要に応じて追記してください。

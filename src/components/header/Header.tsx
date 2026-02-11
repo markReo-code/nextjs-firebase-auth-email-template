@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { UserMenu } from "./UserMenu";
 
 export const Header = () => {
   return (
@@ -13,12 +14,7 @@ export const Header = () => {
           </Link>
         </div>
         <div className="">
-          <Link
-            href="/login"
-            className="inline-flex items-center justify-center h-[38px] text-sm font-semibold leading-none  px-4  py-3 md:px-5  border border-base rounded-[8px] hover:bg-base/5 hover:shadow-sm transition duration-200"
-          >
-            ログイン
-          </Link>
+          <UserMenu />
         </div>
       </div>
     </header>
